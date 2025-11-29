@@ -47,6 +47,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     AWS_REGION: process.env.AWS_REGION,
     AWS_S3_BUCKET: process.env.AWS_S3_BUCKET,
     APP_ENV: process.env.APP_ENV || 'development',
+    API_BASE_URL: process.env.API_BASE_URL,
     eas: {
       projectId: "your-project-id-here"
     }

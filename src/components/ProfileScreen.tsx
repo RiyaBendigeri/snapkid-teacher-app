@@ -4,7 +4,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Teacher } from '../types';
-import { authUtils } from '../utils/auth';
+import { clearTokens } from '../utils/api';
 import { RootStackParamList } from '../navigation/AppNavigator';
 
 type ProfileScreenRouteProp = RouteProp<RootStackParamList, 'Main'>;
@@ -25,8 +25,8 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ route, navigation }) => {
     );
   }
 
-  const handleLogout = () => {
-    authUtils.logout();
+  const handleLogout = async () => {
+    await clearTokens();
     navigation.replace('Login');
   };
 
